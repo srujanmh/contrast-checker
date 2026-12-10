@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contrast Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Contrast Checker</h1>
+      <p class="sub">Check text and background colours against WCAG 2.x, and get the nearest colour that passes.</p>
+    </header>
+
+    <section class="pickers" aria-label="Colours">
+      <div class="picker">
+        <label for="fg-hex">Text</label>
+        <div class="row">
+          <input type="color" id="fg-color" value="#5b6b7a" aria-label="Text colour picker" />
+          <input type="text" id="fg-hex" value="#5b6b7a" spellcheck="false" autocomplete="off" />
+        </div>
+      </div>
+      <button id="swap" class="swap" type="button" title="Swap colours" aria-label="Swap text and background colours">⇄</button>
+      <div class="picker">
+        <label for="bg-hex">Background</label>
+        <div class="row">
+          <input type="color" id="bg-color" value="#f4f1ea" aria-label="Background colour picker" />
+          <input type="text" id="bg-hex" value="#f4f1ea" spellcheck="false" autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <section class="result">
+      <div id="preview" class="preview">
+        <p class="big">Large text, 24px</p>
+        <p class="small">Body text at 16px. The quick brown fox jumps over the lazy dog.</p>
+        <button type="button" class="ui-sample" tabindex="-1">Button</button>
+      </div>
+      <div class="score">
+        <div class="ratio"><span id="ratio">–</span><small>:1</small></div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </section>
+
+    <section class="fix" id="fix" hidden>
+      <h2>Nearest passing text colour</h2>
+      <div class="fixes" id="fixes"></div>
+    </section>
+
+    <footer>Copy the URL to share a pair: colours are kept in the address bar.</footer>
+  </main>
+  <script src="contrast.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
